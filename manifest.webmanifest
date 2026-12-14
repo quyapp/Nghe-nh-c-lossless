@@ -1,0 +1,23 @@
+{
+  "name": "QuyMusic AI – XB43 Sound Engine",
+  "short_name": "QuyMusic AI",
+  "description": "Offline local music player with balanced DSP tuned for Sony XB43.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d14",
+  "theme_color": "#090d14",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

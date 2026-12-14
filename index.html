@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QuyMusic AI">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>QuyMusic AI · XB43 Sound Engine</title>
+</head>
+<body>
+<div class="app-shell">
+<header>
+  <div class="brand"><div class="brand-mark">Q</div><div><h1>QuyMusic <span>AI</span></h1><p>XB43 SOUND ENGINE · DETAIL EDITION</p></div></div>
+  <div class="status"><i id="statusDot"></i><span id="statusText">Sẵn sàng</span></div>
+</header>
+
+<main>
+<section class="hero panel">
+  <div class="hero-copy"><div class="eyebrow">REFERENCE PROFILE</div><h2>Balanced<br><em>Hi-Fi Detail</em></h2>
+  <p>DSP tinh chỉnh cho Sony SRS-XB43 · Âm thanh rõ, tách lớp, bass gọn.</p>
+  <div class="chips"><span>LOCAL AUDIO</span><span>OFFLINE READY</span><span>DSP ENGINE</span></div></div>
+  <div class="orb"><div class="orb-core">Q<span>AI</span></div><div class="ring r1"></div><div class="ring r2"></div></div>
+</section>
+
+<section class="panel player">
+  <div class="section-head"><div><div class="eyebrow">YOUR LIBRARY</div><h3>Trình phát nhạc</h3></div><label class="file-btn" for="fileInput">＋ Thêm nhạc</label></div>
+  <input id="fileInput" type="file" accept="audio/*,.flac,.wav,.mp3,.m4a,.aac,.ogg" multiple hidden>
+  <div class="track" id="trackInfo"><div class="album">♫</div><div class="track-meta"><strong>Chưa chọn bản nhạc</strong><span>Chọn tệp nhạc từ ứng dụng Tệp trên iPhone</span></div></div>
+  <audio id="audio" preload="metadata"></audio>
+  <div class="seek-row"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+  <div class="transport"><button id="prevBtn" class="small-btn" aria-label="Bài trước">|‹</button><button id="playBtn" class="play-btn" aria-label="Phát">▶</button><button id="nextBtn" class="small-btn" aria-label="Bài sau">›|</button><button id="repeatBtn" class="small-btn" aria-label="Lặp">↻</button></div>
+  <div class="volume-row"><span>ÂM LƯỢNG</span><input id="volume" type="range" min="0" max="100" value="85"><b id="volumeVal">85%</b></div>
+  <div id="playlist" class="playlist"><div class="empty">Danh sách phát đang trống</div></div>
+</section>
+
+<section class="panel">
+  <div class="section-head"><div><div class="eyebrow">SIGNAL PROCESSING</div><h3>Sound Lab</h3></div><span class="live-tag"><i></i> DSP ACTIVE</span></div>
+  <div class="master-toggle"><div><b>XB43 Balanced Detail</b><small>Chuỗi xử lý âm thanh thời gian thực</small></div><label class="switch"><input id="dspToggle" type="checkbox" checked><span></span></label></div>
+  <div class="knobs">
+    <div class="control"><div class="control-top"><label>AI Clean*</label><b id="cleanVal">75%</b></div><input id="clean" type="range" min="0" max="100" value="75"><small>Giảm ù/nhiễu nền nhẹ</small></div>
+    <div class="control"><div class="control-top"><label>Detail</label><b id="detailVal">65%</b></div><input id="detail" type="range" min="0" max="100" value="65"><small>Độ hiện diện dải cao</small></div>
+    <div class="control"><div class="control-top"><label>Bass</label><b id="bassVal">60%</b></div><input id="bass" type="range" min="0" max="100" value="60"><small>Độ sâu và kiểm soát trầm</small></div>
+    <div class="control"><div class="control-top"><label>Vocal</label><b id="vocalVal">70%</b></div><input id="vocal" type="range" min="0" max="100" value="70"><small>Độ rõ vùng giọng hát</small></div>
+    <div class="control"><div class="control-top"><label>Soundstage</label><b id="stageVal">45%</b></div><input id="stage" type="range" min="0" max="100" value="45"><small>Độ rộng stereo vừa phải</small></div>
+    <div class="control"><div class="control-top"><label>Output guard</label><b id="guardVal">ON</b></div><div class="guard-info">Limiter chống đỉnh tín hiệu quá mức</div><small>Luôn bật khi DSP hoạt động</small></div>
+  </div>
+  <div class="note">* AI Clean ở phiên bản này là bộ lọc DSP giảm năng lượng dải trầm đục, không phải mô hình AI khử nhiễu nguồn âm. Không thể khôi phục chi tiết đã mất trong bản nhạc.</div>
+  <button id="resetBtn" class="outline-btn">Khôi phục cấu hình XB43</button>
+</section>
+
+<section class="panel">
+  <div class="section-head"><div><div class="eyebrow">OUTPUT</div><h3>Kết nối Sony XB43</h3></div><div class="bluetooth-icon">⌁</div></div>
+  <p class="body-copy">Kết nối iPhone với loa bằng Bluetooth trong Cài đặt iOS hoặc dùng AirPlay/thiết bị xuất âm thanh được hỗ trợ. Ứng dụng gửi âm thanh đã xử lý tới đầu ra iPhone đang chọn.</p>
+  <div class="output-tip"><b>Gợi ý:</b> Tắt các hiệu ứng âm thanh bổ sung trong ứng dụng phát nhạc khác. Bắt đầu với âm lượng loa ở mức vừa phải và tăng dần.</div>
+</section>
+</main>
+<footer>QUYMUSIC AI · XB43 SOUND ENGINE <span>Local playback · Offline PWA</span></footer>
+</div>
+<script src="app.js"></script>
+</body></html>
